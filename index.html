@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Peta Interaktif Provinsi Lampung 2025</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <style>
+        #map {
+            height: 600px;
+            width: 100%;
+        }
+        .legend {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <div class="legend">
+        <h3 style="margin-top:0; border-bottom:1px solid #ccc">Kategori Produk</h3>
+        <div class="legend-item">
+            <div class="legend-color" style="background:#1f77b4"></div>
+            <span>Perkebunan</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:#2ca02c"></div>
+            <span>Hortikultura</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:#ff7f0e"></div>
+            <span>Pangan</span>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Data terbaru kabupaten/kota Lampung 2023/2024
+                const dataWilayah = [
+            {
+                nama: "Kab. Lampung Barat",
+                koordinat: [-5.1936, 104.0500],  // Liwa
+                pimpinan: "Nukman (Pj.)",
+                populasi: 307818,
+                produk: "Kopi Liberika",
+                kategori: "Perkebunan"
+            },
+            {
+                nama: "Kab. Lampung Selatan",
+                koordinat: [-5.5500, 105.5500],  // Kalianda
+                pimpinan: "Nanang Ermanto",
+                populasi: 1101376,
+                produk: "Pisang Raja",
+                kategori: "Hortikultura"
+            },
+            {
+                nama: "Kab. Lampung Tengah",
+                koordinat: [-4.8000, 105.2000],  // Gunung Sugih
+                pimpinan: "Musa Ahmad",
+                populasi: 1367335,
+                produk: "Karet",
+                kategori: "Perkebunan"
+            },
+            {
+                nama: "Kab. Lampung Timur",
+                koordinat: [-5.1000, 105.6833],  // Sukadana
+                pimpinan: "M. Dawam Rahardjo",
+                populasi: 1103348,
+                produk: "Lada Putih",
+                kategori: "Perkebunan"
+            },
+            {
+                nama: "Kab. Lampung Utara",
+                koordinat: [-4.8333, 104.8000],  // Kotabumi
+                pimpinan: "Aswarodi (Pj.)",
+                populasi: 652623,
+                produk: "Kelapa Dalam",
+                kategori: "Perkebunan"
+            },
+            {
+                nama: "Kab. Mesuji",
+                koordinat: [-4.0000, 105.3333],  // Wiralaga Mulya
+                pimpinan: "Febrizal Levi Sukmana (Pj.)",
+                populasi: 232140,
+                produk: "Sagu",
+                kategori: "Pangan"
+            },
+            {
+                nama: "Kab. Pesawaran",
+                koordinat: [-5.3667, 105.0833],  // Gedong Tataan
+                pimpinan: "Dendi Ramadhona",
+                populasi: 478558,
+                produk: "Nanas Madu",
+                kategori: "Hortikultura"
+            },
+            {
+                nama: "Kab. Pesisir Barat",
+                koordinat: [-5.1936, 104.0500],  // Krui
+                pimpinan: "Agus Istiqlal",
+                populasi: 167339,
+                produk: "Kopi Robusta",
+                kategori: "Perkebunan"
+            },
+            {
+                nama: "Kab. Pringsewu",
+                koordinat: [-5.3581, 104.9619],  // Pringsewu
+                pimpinan: "Marindo Kurniawan (Pj.)",
+                populasi: 423837,
+                produk: "Jagung Hibrida",
+                kategori: "Pangan"
+            },
+            {
+                nama: "Kab. Tanggamus",
+                koordinat: [-5.3000, 104.7167],  // Kota Agung
+                pimpinan: "Mulyadi Irsan (Pj.)",
+                populasi: 618155,
+                produk: "Cengkeh",
+                kategori: "Perkebunan"
+            },
+            {
+                nama: "Kab. Tulang Bawang",
+                koordinat: [-4.4833, 105.2500],  // Menggala
+                pimpinan: "Ferli Yuledi (Pj.)",
+                populasi: 429130,
+                produk: "Kelapa Sawit",
+                kategori: "Perkebunan"
+            },
+            {
+                nama: "Kab. Tulang Bawang Barat",
+                koordinat: [-4.4000, 105.0833],  // Panaragan Jaya
+                pimpinan: "Muhammad Firsada (Pj.)",
+                populasi: 300328,
+                produk: "Padi Ciherang",
+                kategori: "Pangan"
+            },
+            {
+                nama: "Kab. Way Kanan",
+                koordinat: [-4.5369568,104.3940594],  // Blambangan Umpu
+                pimpinan: "Raden Adipati Surya",
+                populasi: 481104,
+                produk: "Kakao",
+                kategori: "Perkebunan"
+            },
+            {
+                nama: "Kota Bandar Lampung",
+                koordinat: [-5.4500, 105.2667],
+                pimpinan: "Eva Dwiana",
+                populasi: 1092506,
+                produk: "Industri Kreatif",
+                kategori: "Hortikultura"
+            },
+            {
+                nama: "Kota Metro",
+                koordinat: [-5.1167, 105.3000],
+                pimpinan: "Wahdi",
+                populasi: 173478,
+                produk: "Sayur Organik",
+                kategori: "Hortikultura"
+            }
+        ];
+
+        // Warna kategori
+        const warnaKategori = {
+            "Perkebunan": "#1f77b4",
+            "Hortikultura": "#2ca02c",
+            "Pangan": "#ff7f0e"
+        };
+
+        // Inisialisasi peta
+        const map = L.map('map').setView([-4.8000, 105.2000], 8);
+
+        // Tambahkan layer OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Tambahkan marker untuk setiap wilayah
+        dataWilayah.forEach(wilayah => {
+            const customIcon = L.divIcon({
+                className: 'custom-marker',
+                html: `<div style="background:${warnaKategori[wilayah.kategori]}; 
+                       width:20px; height:20px; border-radius:50%; border:2px solid white">
+                      </div>`
+            });
+
+            const popupContent = `
+                <b style="font-size:16px">${wilayah.nama}</b>
+                <hr style="margin:5px 0">
+                <b>Pimpinan:</b> ${wilayah.pimpinan}<br>
+                <b>Populasi:</b> ${wilayah.populasi.toLocaleString()}<br>
+                <b>Produk Unggulan:</b> ${wilayah.produk}
+            `;
+
+            L.marker(wilayah.koordinat, {icon: customIcon})
+             .bindPopup(popupContent)
+             .addTo(map);
+        });
+    </script>
+</body>
+</html>
