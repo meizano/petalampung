@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0",
+  "province": "Lampung, Indonesia",
+  "license": "CC-BY-4.0",
+  "generatedAtUtc": "2026-12-26T20:41:44.034Z",
+  "wibDate": "2026-12-27",
+  "wibHour": 3,
+  "hourKey": "2026-12-27-H03",
+  "updateIntervalMinutes": 60,
+  "hostingMode": "static-github-pages",
+  "note": "Regenerated every hour via GitHub Actions cron and merged with live Firestore community reports in the browser."
+}
